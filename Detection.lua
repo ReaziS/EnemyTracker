@@ -155,6 +155,86 @@ function ET:IsKnownName(name)
     return key ~= nil and seenNames[key] == true
 end
 
+-------------------------------------------------------------------------------
+-- What a listed player looks like: level, class and guild, as last seen.
+-- Kept per name key, for own and shared players alike; read only for
+-- tracked players, so the scan stays cheap.
+-------------------------------------------------------------------------------
+local MAX_LOOKS = 3000
+local CLASS_TOKEN = "^%u[%u_]*$"     -- "WARRIOR", "DEATHKNIGHT"
+
+local function readable(v) return v ~= nil and not ET.IsSecret(v) end
+
+local function call(fn, ...)
+    if not fn then return end
+    local ok, a, b = pcall(fn, ...)
+    if not ok then return end
+    return readable(a) and a or nil, readable(b) and b or nil
+end
+
+function ET:LooksOf(key)
+    return key and self.db.looks[key] or nil
+end
+
+function ET:RememberLooks(key, unit)
+    local looks = self.db.looks
+    local l = looks[key]
+    if not l then
+        local n, oldestKey, oldest = 0, nil, nil
+        for k, v in pairs(looks) do
+            n = n + 1
+            if not oldest or (v.at or 0) < oldest then oldestKey, oldest = k, v.at or 0 end
+        end
+        if n >= MAX_LOOKS and oldestKey then looks[oldestKey] = nil end
+        l = {}
+        looks[key] = l
+    end
+    local changed = false
+    local level = call(UnitLevel, unit)
+    -- -1: too high to tell ("??"); 0: not known yet.
+    if type(level) == "number" and level ~= 0 and level == math.floor(level) and level >= -1 and level < 1000
+        and level ~= l.level then
+        l.level, changed = level, true
+    end
+    local _, class = call(UnitClass, unit)
+    if type(class) == "string" and class:match(CLASS_TOKEN) and #class <= 20 and class ~= l.class then
+        l.class, changed = class, true
+    end
+    -- No guild in the answer is not "no guild": the client may not have it
+    -- yet, so a known guild is only replaced, never cleared.
+    local guild = call(GetGuildInfo, unit)
+    if type(guild) == "string" and guild ~= "" then
+        guild = ET.Utf8Truncate(guild:gsub("[|%c]", ""), 48)
+        if guild ~= l.guild then l.guild, changed = guild, true end
+    end
+    l.at = time()
+    if changed then self:Fire("LOOKS_CHANGED", key) end
+end
+
+-- "ffc69b6d"-style colour of a class token, or nil.
+function ET.ClassColor(class)
+    if type(class) ~= "string" then return nil end
+    local c = RAID_CLASS_COLORS and RAID_CLASS_COLORS[class]
+    if c and type(c.colorStr) == "string" then return c.colorStr end
+    if C_ClassColor and C_ClassColor.GetClassColor then
+        local ok, col = pcall(C_ClassColor.GetClassColor, class)
+        if ok and col and col.GenerateHexColor then return col:GenerateHexColor() end
+    end
+    return nil
+end
+
+function ET.ClassName(class)
+    local names = LOCALIZED_CLASS_NAMES_MALE
+    return names and names[class] or class
+end
+
+-- Name in its class colour when the class is known.
+function ET:ColoredName(key, name)
+    local l = self:LooksOf(key)
+    local c = l and ET.ClassColor(l.class)
+    return c and ("|c" .. c .. name .. "|r") or name, c ~= nil
+end
+
 -- Checks a unit token.
 function ET:ObserveUnit(unit, source)
     local name = ET.PlayerName(unit)
@@ -163,6 +243,8 @@ function ET:ObserveUnit(unit, source)
     if not scanning() then return end
     local faction = ET.UnitFaction(unit)
     self:ObserveName(name, source, faction, not faction and unitFriendly(unit) or nil)
+    local key = ET.NameKey(name)
+    if key and self:GetTracked(key) then self:RememberLooks(key, unit) end
 end
 
 function ET:ScanAll()
@@ -305,6 +387,8 @@ ET:On("BLACKLIST_CHANGED", function(key, action, oldKey)
             end
             ET:Fire("NEARBY_CHANGED")
         end
+        local looks = ET.db.looks
+        if looks[oldKey] and not looks[key] then looks[key], looks[oldKey] = looks[oldKey], nil end
     elseif action == "add" then
         ET:ScanAll()
     end

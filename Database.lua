@@ -125,6 +125,7 @@ function ET:InitDatabase()
     db.settings = type(db.settings) == "table" and db.settings or {}
     db.positions = type(db.positions) == "table" and db.positions or {}
     db.minimap = type(db.minimap) == "table" and db.minimap or {}
+    db.looks = type(db.looks) == "table" and db.looks or {}   -- key -> { level, class, guild, at }
     applyDefaults(db.settings, DEFAULT_SETTINGS)
     if db.minimap.angle == nil then db.minimap.angle = 220 end
 

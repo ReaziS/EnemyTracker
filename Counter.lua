@@ -130,7 +130,7 @@ local function refreshList()
             local e = ET:GetTracked(d.key)
             local c = UI.C[(e and e.shared) and "shared" or "accent"]
             row.dot:SetColorTexture(c[1], c[2], c[3], 1)
-            row.nameText:SetText(d.name)
+            row.nameText:SetText((ET:ColoredName(d.key, d.name)))
             local ago = math.floor(now - (d.lastSeen or now))
             row.sub:SetText(sourceLabel(d.source) .. "  ·  "
                 .. (ago > 1 and string.format(L.NEARBY_AGO, ago) or L.NEARBY_NOW))

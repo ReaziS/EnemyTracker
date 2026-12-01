@@ -85,8 +85,15 @@ local function updateRows()
             local e = item.e
             row.key = item.key
             local label = e.name
+            local looks = ET:LooksOf(item.key)
             if e.needsSurname then label = label .. "  " .. UI.Color("muted", L.NO_SURNAME)
-            elseif item.shared then label = UI.Color("shared", label) end
+            else
+                local colored, hasClass = ET:ColoredName(item.key, label)
+                label = hasClass and colored or (item.shared and UI.Color("shared", label) or label)
+                if looks and looks.level then
+                    label = label .. "  " .. UI.Color("muted", looks.level == -1 and "??" or tostring(looks.level))
+                end
+            end
             row.cols.name:SetText(label)
             row.cols.killedMe:SetText(count(e.stats.killedMe))
             row.cols.iKilled:SetText(count(e.stats.iKilled))
@@ -184,9 +191,16 @@ local function createRow(listFrame, i)
         local desc = ET:DescriptionOf(self.key)
         local mine = ET.UnitFaction("player")
         local own = mine ~= nil and e.faction == mine
-        if desc == "" and not e.shared and not own then return end
+        local looks = ET:LooksOf(self.key)
+        if desc == "" and not e.shared and not own and not looks then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:AddLine(e.name, 1, 0.3, 0.3)
+        if looks and (looks.level or looks.class) then
+            local level = looks.level == -1 and "??" or (looks.level and tostring(looks.level) or "?")
+            GameTooltip:AddLine(string.format(L.LOOKS_LINE, level, looks.class and ET.ClassName(looks.class) or ""),
+                0.85, 0.85, 0.85)
+        end
+        if looks and looks.guild then GameTooltip:AddLine(string.format(L.LOOKS_GUILD, looks.guild), 0.25, 1, 0.25) end
         if own then GameTooltip:AddLine(L.OWN_FACTION, 0.6, 0.6, 0.6, true) end
         if desc ~= "" then GameTooltip:AddLine(ET.EscapeText(desc), 1, 1, 1, true) end
         if e.shared then
@@ -379,6 +393,7 @@ ET:On("DB_READY", function()
 end)
 ET:On("BLACKLIST_CHANGED", refresh)
 ET:On("NEARBY_CHANGED", refresh)
+ET:On("LOOKS_CHANGED", refresh)
 ET:On("SHARED_CHANGED", refresh)
 ET:On("GROUPS_CHANGED", refresh)
 ET:On("SETTINGS_CHANGED", refresh)

@@ -284,6 +284,28 @@ function M.new(opts)
         if u and u.secretFriend then return M.SECRET end
         return u ~= nil and u.friendly == true
     end
+    env.UnitLevel = function(unit)
+        local u = U(unit)
+        if not u then return 0 end
+        if u.secretLooks then return M.SECRET end
+        return u.level or 0
+    end
+    env.UnitClass = function(unit)
+        local u = U(unit)
+        if not u or not u.class then return nil end
+        if u.secretLooks then return M.SECRET, M.SECRET end
+        return u.class:sub(1, 1) .. u.class:sub(2):lower(), u.class
+    end
+    env.GetGuildInfo = function(unit)
+        local u = U(unit)
+        if not u or not u.guild then return nil end
+        if u.secretLooks then return M.SECRET end
+        return u.guild, "Member", 3
+    end
+    env.RAID_CLASS_COLORS = {
+        WARRIOR = { colorStr = "ffc69b6d" }, ROGUE = { colorStr = "fffff468" }, MAGE = { colorStr = "ff3fc7eb" },
+    }
+    env.LOCALIZED_CLASS_NAMES_MALE = { WARRIOR = "Warrior", ROGUE = "Rogue", MAGE = "Mage" }
     env.UnitIsVisible = function(unit) local u = U(unit); return u ~= nil and u.visible ~= false end
     env.UnitIsUnit = function(a, b) return U(a) ~= nil and U(a) == U(b) end
     env.C_PlayerInfo = { ShouldDisplaySurname = function() return true end }
