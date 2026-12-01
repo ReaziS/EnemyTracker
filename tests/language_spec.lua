@@ -110,6 +110,14 @@ return {
         eq(env.EnemyTrackerOptionsPanel.langText:GetText(), "Русский")
     end },
 
+    { "the options sit on a scrolling page inside the panel", function()
+        local _, env = H.boot()
+        local p = env.EnemyTrackerOptionsPanel
+        ok(p.scroll and p.page, "scroll frame and page")
+        eq(p.langNext:GetParent(), p.page, "controls are on the page")
+        ok(p.page:GetHeight() > 400, "page is as tall as its content")
+    end },
+
     { "confirmation buttons follow the addon language, not the client's", function()
         local _, env = H.boot()
         env.EnemyTrackerDB.settings.language = "ruRU"
