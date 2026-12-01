@@ -189,7 +189,8 @@ local function createRow(i)
 
     local hl = row:CreateTexture(nil, "BACKGROUND")
     hl:SetAllPoints()
-    hl:SetColorTexture(1, 1, 1, 0.05)
+    hl:SetColorTexture(UI.Theme() == "ledger" and 0 or 1, UI.Theme() == "ledger" and 0 or 1,
+        UI.Theme() == "ledger" and 0 or 1, 0.07)
     hl:Hide()
     row.hl = hl
 
@@ -226,7 +227,7 @@ local function createList()
     list:SetFrameStrata("HIGH")
     list:SetClampedToScreen(true)
     list:EnableMouse(true)
-    UI.Paint(list, UI.C.bg, UI.C.border)
+    UI.Panel(list)
 
     local title = UI.Text(list, "GameFontNormalSmall", "muted")
     title:SetPoint("TOPLEFT", 12, -10)
@@ -278,7 +279,7 @@ local function create()
     counter:SetFrameStrata("MEDIUM")
     counter:SetMovable(true)
     counter:SetClampedToScreen(true)
-    UI.Paint(counter, UI.C.bg, UI.C.border)
+    UI.Panel(counter)
 
     local dot = counter:CreateTexture(nil, "ARTWORK")
     dot:SetSize(8, 8)

@@ -64,7 +64,7 @@ return {
         ET:ShowDashboard()
         local t = rowText(env)
         ok(t, "row shown")
-        ok(t:find("|cffc69b6dGorbash Grimfang|r", 1, true), "class colour: " .. tostring(t))
+        ok(t:find("|c" .. ET.UI.Ink("ffc69b6d") .. "Gorbash Grimfang|r", 1, true), "class colour: " .. tostring(t))
         ok(t:find("58", 1, true), "level")
     end },
 
@@ -76,7 +76,7 @@ return {
         local found = false
         for _, w in ipairs(env._state.widgets) do
             local t = w._kind == "FontString" and w:GetText()
-            if type(t) == "string" and t == "|cffc69b6dGorbash Grimfang|r" then found = true end
+            if type(t) == "string" and t == "|c" .. ET.UI.Ink("ffc69b6d") .. "Gorbash Grimfang|r" then found = true end
         end
         ok(found)
     end },

@@ -172,7 +172,12 @@ local function build()
     resetPos:SetPoint("TOPLEFT", 400, y)
     resetPos:SetScript("OnClick", function() ET:ResetPositions() end)
     y = y - 28
-    checkbox(panel, 16, y, L.OPT_DEBUG, "debug"); y = y - 36
+    checkbox(panel, 16, y, L.OPT_DEBUG, "debug"); y = y - 28
+    -- Windows are built once, so the other look takes a reload.
+    checkbox(panel, 16, y, L.OPT_OLD_UI, "oldInterface", function(v)
+        set("oldInterface", v)
+        ET:ShowPopup("ENEMYTRACKER_RELOAD", L.STYLE_RELOAD, nil, nil, L.BTN_RELOAD, L.BTN_LATER)
+    end); y = y - 36
 
     local note = panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     note:SetPoint("TOPLEFT", 20, y)

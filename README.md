@@ -59,6 +59,7 @@ Settings live under Esc > Options > AddOns > Enemy Tracker. Changes apply immedi
 | Stats (§8) | Counts kills each way, last seen, date added and detection count, all starting from when the player was added. The kill rules are below |
 | Dashboard (§9) | Opened from the minimap button (drag it around the minimap edge). Search by name, add by name or target, sortable columns, a virtual-scroll list (fine with hundreds of entries), clear stats or remove with confirmation, and a scanning toggle. Esc closes it |
 | Shared groups | See the section below |
+| Look | Windows look like a leather-bound ledger: a leather cover, parchment pages, a wax seal by the title, dark ink text; class colours are darkened to stay readable. The textures are our own (`Media/*.tga`, built from `art/` by `tools/make_textures.ps1`). **Old interface** in the options brings back the flat dark windows after a reload; it will be dropped one day |
 | Modules (§11) | `Core` (events, utilities), `Database`, `Detection`, `Stats`, `Sound`, `Notifications`, `DescriptionNote`, `Flags`, `Groups`, `GroupSync`, `SharedList`, `GroupsPanel`, `Counter`, `Dashboard`, `MinimapButton`, `Options`, `ContextMenu`, `Slash`, `Locale` (English and Russian, both complete; chosen in the options or with `/et lang`, default: the game client's language). All event handlers are wrapped in `pcall`, so one error doesn't break the addon |
 
 ## Shared groups

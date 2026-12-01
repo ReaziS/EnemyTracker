@@ -232,6 +232,7 @@ end
 function ET:ColoredName(key, name)
     local l = self:LooksOf(key)
     local c = l and ET.ClassColor(l.class)
+    if c and ET.UI and ET.UI.Ink then c = ET.UI.Ink(c) end -- readable on parchment
     return c and ("|c" .. c .. name .. "|r") or name, c ~= nil
 end
 

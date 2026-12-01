@@ -155,11 +155,12 @@ local function createRow(listFrame, i)
     if i % 2 == 0 then
         local bg = row:CreateTexture(nil, "BACKGROUND")
         bg:SetAllPoints()
-        bg:SetColorTexture(1, 1, 1, 0.025)
+        -- Stripes: lighter on the dark theme, darker on parchment.
+        if UI.Theme() == "ledger" then bg:SetColorTexture(0.3, 0.2, 0.1, 0.06) else bg:SetColorTexture(1, 1, 1, 0.025) end
     end
     local hl = row:CreateTexture(nil, "HIGHLIGHT")
     hl:SetAllPoints()
-    hl:SetColorTexture(1, 1, 1, 0.05)
+    if UI.Theme() == "ledger" then hl:SetColorTexture(0.3, 0.2, 0.1, 0.12) else hl:SetColorTexture(1, 1, 1, 0.05) end
     local sel = row:CreateTexture(nil, "BORDER")
     sel:SetAllPoints()
     sel:SetColorTexture(UI.C.accent[1], UI.C.accent[2], UI.C.accent[3], 0.13)
