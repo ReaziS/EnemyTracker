@@ -48,7 +48,13 @@ local function createNote(i)
     n:SetFrameStrata("MEDIUM")
     UI.Card(n)
     n.title = UI.Text(n, "GameFontNormal", "accent")
-    n.title:SetPoint("TOPLEFT", 14, -10)
+    if UI.IsLedger() then
+        -- A note pinned with a small wax seal; the name in wax red.
+        local seal = UI.Seal(n, 30, "OVERLAY")
+        seal:SetPoint("CENTER", n, "TOPLEFT", 6, -4)
+        UI.Font(n.title, 14, "accent")
+    end
+    n.title:SetPoint("TOPLEFT", UI.IsLedger() and 22 or 14, UI.IsLedger() and -14 or -10)
     n.title:SetPoint("RIGHT", -12, 0)
     n.title:SetWordWrap(false)
     n.text = UI.Text(n, "GameFontHighlightSmall", "text")
@@ -89,7 +95,7 @@ function ET:ShowDescriptionNote(key, name, description)
     n.key = key
     n.title:SetText(name)
     n.text:SetText(ET.EscapeText(description))
-    n:SetHeight(36 + (n.text.GetStringHeight and n.text:GetStringHeight() or 14))
+    n:SetHeight((ET.UI.IsLedger() and 46 or 36) + (n.text.GetStringHeight and n.text:GetStringHeight() or 14))
     n:Show()
     layout()
     n.generation = (n.generation or 0) + 1

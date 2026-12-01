@@ -5,7 +5,7 @@ local L = ET.L
 local UI = ET.UI
 
 local W, H = 480, 352
-local PAD = 16
+local PAD = 16          -- set per theme in create()
 local CARD_H, CARD_GAP = 56, 8
 
 local frame, slots, joinBox
@@ -111,7 +111,9 @@ local function createSlot(i, y)
 end
 
 local function create()
-    frame = UI.Window("EnemyTrackerGroups", W, H, L.GROUPS_TITLE)
+    -- Ledger: the same content on a parchment page inside the leather.
+    if UI.IsLedger() then W, H, PAD = 540, 352 + (UI.HEADER_H - 44) + 84, 44 end
+    frame = UI.Window("EnemyTrackerGroups", W, H, L.GROUPS_TITLE, nil, { page = true })
     frame:SetPoint("CENTER", 0, 60)
 
     local hint = UI.Text(frame, "GameFontNormalSmall", "muted")

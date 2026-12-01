@@ -104,16 +104,55 @@ local function layout()
     end
 end
 
-local function createToast(i)
+-- Ledger: an urgent notice on parchment, sealed in red wax at the top:
+-- the call, the name as the heading, the faction under its emblem, and what
+-- a click does.
+local function createLedgerToast(t)
     local UI = ET.UI
-    local t = UI.Frame("Frame", "EnemyTrackerAlert" .. i, anchor)
-    t.index = i
-    t:SetSize(TOAST_W, TOAST_H)
-    t:SetFrameStrata("HIGH")
-    UI.Card(t)
-    t:EnableMouse(true) -- swallows clicks when no overlay is attached
-    t:Hide()
+    local seal = UI.Seal(t, 46, "OVERLAY")
+    seal:SetPoint("CENTER", t, "TOP", 0, -2)
+    local div = UI.SealDivider(t, 220, "ARTWORK")
+    div:SetPoint("CENTER", t, "TOP", 0, -2)
+    div:SetAlpha(0.9)
 
+    local title = t:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    UI.Font(title, 15, "accent")
+    title:SetPoint("TOP", 0, -26)
+    title:SetText(L.ALERT_TITLE)
+
+    local name = t:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    UI.Font(name, 18, "text")
+    name:SetPoint("TOP", title, "BOTTOM", 0, -5)
+    name:SetPoint("LEFT", CLOSE_W, 0)
+    name:SetPoint("RIGHT", -CLOSE_W, 0)
+    name:SetJustifyH("CENTER")
+    name:SetWordWrap(false)
+    t.nameText = name
+
+    local faction = t:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    UI.Font(faction, 13, "accent")
+    faction:SetPoint("TOP", name, "BOTTOM", 9, -4)
+    t.factionText = faction
+    local emblem = t:CreateTexture(nil, "ARTWORK")
+    emblem:SetSize(18, 18)
+    emblem:SetPoint("RIGHT", faction, "LEFT", -4, 0)
+    t.emblem = emblem
+
+    local hint = t:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    UI.Font(hint, "small", "muted")
+    hint:SetPoint("BOTTOM", 0, 12)
+    hint:SetPoint("LEFT", 14, 0)
+    hint:SetPoint("RIGHT", -14, 0)
+    hint:SetJustifyH("CENTER")
+    t.hint = hint
+
+    local close = UI.CloseButton(t, function() ET:CloseToast(t) end)
+    close:SetPoint("TOPRIGHT", t, "TOPRIGHT", -5, -5)
+end
+
+-- The old interface's toast: skull icon, title, name and hint in a row.
+local function createFlatToast(t)
+    local UI = ET.UI
     local icon = t:CreateTexture(nil, "ARTWORK")
     icon:SetSize(40, 40)
     icon:SetPoint("LEFT", 14, 0)
@@ -139,6 +178,30 @@ local function createToast(i)
 
     local close = UI.CloseButton(t, function() ET:CloseToast(t) end)
     close:SetPoint("TOPRIGHT", t, "TOPRIGHT", -3, -3)
+end
+
+-- Faction line of a ledger toast.
+local function setToastFaction(t, key)
+    if not t.factionText then return end
+    local e = ET:GetTracked(key)
+    local f = e and e.faction
+    local known = ET.UI.SetFactionIcon(t.emblem, f)
+    t.emblem:SetShown(known)
+    t.factionText:SetText(known and string.format(L.ALERT_FACTION, f == "Horde" and L.HORDE or L.ALLIANCE) or "")
+    local c = ET.UI.C[f == "Alliance" and "alliance" or "horde"]
+    t.factionText:SetTextColor(c[1], c[2], c[3])
+end
+
+local function createToast(i)
+    local UI = ET.UI
+    local t = UI.Frame("Frame", "EnemyTrackerAlert" .. i, anchor)
+    t.index = i
+    t:SetSize(TOAST_W, TOAST_H)
+    t:SetFrameStrata("HIGH")
+    UI.Card(t)
+    t:EnableMouse(true) -- swallows clicks when no overlay is attached
+    t:Hide()
+    if UI.IsLedger() then createLedgerToast(t) else createFlatToast(t) end
 
     -- Short pulse when shown / re-detected.
     local ag = t:CreateAnimationGroup()
@@ -184,6 +247,7 @@ local function showToast(key, name)
     if not t then return false end
     t.key, t.name = key, name
     t.nameText:SetText(name)
+    setToastFaction(t, key)
     t:SetAlpha(1)
     t:Show()
     order[#order + 1] = t
@@ -289,6 +353,8 @@ end
 -- Setup
 -------------------------------------------------------------------------------
 local function createAnchor()
+    -- Ledger notices are taller and their seal stands above the edge.
+    if ET.UI.IsLedger() then TOAST_H, GAP = 122, 28 end
     anchor = CreateFrame("Frame", "EnemyTrackerAlertAnchor", UIParent)
     anchor:SetSize(TOAST_W, TOAST_H)
     anchor:SetMovable(true)

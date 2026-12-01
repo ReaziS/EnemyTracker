@@ -132,7 +132,7 @@ local function refreshList()
             row.dot:SetColorTexture(c[1], c[2], c[3], 1)
             row.nameText:SetText((ET:ColoredName(d.key, d.name)))
             local ago = math.floor(now - (d.lastSeen or now))
-            row.sub:SetText(sourceLabel(d.source) .. "  ·  "
+            row.sub:SetText(sourceLabel(d.source) .. "  •  "
                 .. (ago > 1 and string.format(L.NEARBY_AGO, ago) or L.NEARBY_NOW))
             row:Show()
         else
@@ -168,9 +168,15 @@ local function refresh()
     if not counter then return end
     local count = ET:NearbyCount()
     counter.text:SetFormattedText(L.COUNTER, count)
-    counter:SetWidth(math.max(120, counter.text:GetStringWidth() + 56))
-    local c = UI.C[count > 0 and "accent" or "muted"]
-    counter.dot:SetColorTexture(c[1], c[2], c[3], 1)
+    if UI.IsLedger() then
+        counter:SetWidth(math.max(140, counter.text:GetStringWidth() + 80))
+        counter.dot:SetTexture(count > 0 and UI.TEX.WarnActive or UI.TEX.Warn)
+        counter.dot:SetAlpha(count > 0 and 1 or 0.6)
+    else
+        counter:SetWidth(math.max(120, counter.text:GetStringWidth() + 56))
+        local c = UI.C[count > 0 and "accent" or "muted"]
+        counter.dot:SetColorTexture(c[1], c[2], c[3], 1)
+    end
     counter:SetShown(shouldShow())
     if not counter:IsShown() and list then list:Hide() end
     refreshList()
@@ -236,7 +242,7 @@ local function createList()
     count:SetPoint("TOPRIGHT", -12, -10)
     count:SetJustifyH("RIGHT")
     list.count = count
-    UI.Divider(list, -HEADER_H + 4, 1, 1)
+    UI.Divider(list, -HEADER_H + 4, 8, 8)
 
     local empty = UI.Text(list, "GameFontNormalSmall", "muted")
     empty:SetPoint("TOPLEFT", 12, -HEADER_H - 10)
@@ -279,17 +285,29 @@ local function create()
     counter:SetFrameStrata("MEDIUM")
     counter:SetMovable(true)
     counter:SetClampedToScreen(true)
-    UI.Panel(counter)
-
+    local ledger = UI.IsLedger()
     local dot = counter:CreateTexture(nil, "ARTWORK")
-    dot:SetSize(8, 8)
-    dot:SetPoint("LEFT", 12, 0)
     counter.dot = dot
     counter.text = UI.Text(counter, "GameFontHighlightSmall", "text")
-    counter.text:SetPoint("LEFT", dot, "RIGHT", 8, 0)
+    if ledger then
+        -- A dark plaque in a bronze frame; its arrow opens the list. The
+        -- warning sign lights up red while enemies are near.
+        counter:SetSize(150, 34)
+        counter.etTextured = true
+        UI.Plate(counter, "select")
+        dot:SetSize(20, 20)
+        dot:SetPoint("LEFT", 10, 0)
+        UI.Font(counter.text, "body", "label", true)
+        counter.text:SetPoint("LEFT", dot, "RIGHT", 7, 0)
+    else
+        UI.Panel(counter)
+        dot:SetSize(8, 8)
+        dot:SetPoint("LEFT", 12, 0)
+        counter.text:SetPoint("LEFT", dot, "RIGHT", 8, 0)
+    end
 
     -- Chevron from two rotated bars (no glyph or art needed).
-    if counter.CreateTexture then
+    if counter.CreateTexture and not ledger then
         local bars = {}
         for k = 1, 2 do
             local t = counter:CreateTexture(nil, "ARTWORK")

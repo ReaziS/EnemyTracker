@@ -37,9 +37,16 @@ local function create()
 
     local icon = button:CreateTexture(nil, "ARTWORK")
     icon:SetSize(17, 17)
-    icon:SetTexture("Interface\\Icons\\INV_Misc_Bone_HumanSkull_01")
-    icon:SetPoint("TOPLEFT", 7, -6)
-    icon:SetTexCoord(0.05, 0.95, 0.05, 0.95)
+    if ET.UI.IsLedger() then
+        -- The journal's wax seal.
+        icon:SetTexture(ET.UI.TEX.Seal)
+        icon:SetSize(22, 22)
+        icon:SetPoint("TOPLEFT", 5, -4)
+    else
+        icon:SetTexture("Interface\\Icons\\INV_Misc_Bone_HumanSkull_01")
+        icon:SetPoint("TOPLEFT", 7, -6)
+        icon:SetTexCoord(0.05, 0.95, 0.05, 0.95)
+    end
 
     local border = button:CreateTexture(nil, "OVERLAY")
     border:SetSize(53, 53)

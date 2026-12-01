@@ -88,7 +88,7 @@ return {
         eq(ET.db.enemies["olga smirnova"].faction, nil, "only real factions are kept")
     end },
 
-    { "the dashboard shows a dash in last seen for your own faction", function()
+    { "the dashboard shows the note instead of last seen for your own faction", function()
         local ET, env = H.boot()
         ET:AddEnemy("Petr Ivanov", true, "Alliance")
         ET:AddEnemy("Gorbash Grimfang", true, "Horde")
@@ -99,7 +99,12 @@ return {
             local row = env["EnemyTrackerDashboardRow" .. i]
             seen[row.key] = row.cols.lastSeen:GetText()
         end
-        eq(seen["petr ivanov"], ET.UI.Color("muted", "-"))
+        eq(seen["petr ivanov"], ET.UI.Color("muted", ET.L.OWN_FACTION_SHORT))
+        ET:SetDescription("Petr Ivanov", "heals the enemy")
+        for i = 1, 3 do
+            local row = env["EnemyTrackerDashboardRow" .. i]
+            if row.key == "petr ivanov" then eq(row.cols.lastSeen:GetText(), ET.UI.Color("muted", "heals the enemy")) end
+        end
         ok(seen["gorbash grimfang"]:find(ET.L.NEVER, 1, true))
         ok(seen["olga smirnova"]:find(ET.L.NEVER, 1, true), "unknown faction still shows the time")
     end },

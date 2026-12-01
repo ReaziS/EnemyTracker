@@ -26,6 +26,7 @@ GroupSync.lua
 SharedList.lua
 GroupsPanel.lua
 Counter.lua
+DashboardFlat.lua
 Dashboard.lua
 MinimapButton.lua
 Options.lua

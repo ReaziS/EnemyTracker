@@ -4,12 +4,15 @@ local mock = H.mock
 local eq, ok, no = H.eq, H.ok, H.no
 
 return {
-    { "the ledger look is the default: leather, parchment, seal, ornament", function()
+    { "the ledger look is the default: a leather-bound window in nine pieces", function()
         local ET, env = H.boot()
         eq(ET.UI.Theme(), "ledger")
         eq(ET.db.settings.oldInterface, false)
-        local w = ET.UI.Window("EnemyTrackerThemeTest", 300, 200, "T")
-        ok(w.etLeather and w.etPage and w.etSeal and w.etOrnament, "ledger pieces")
+        local w = ET.UI.Window("EnemyTrackerThemeTest", 300, 200, "T", nil, { page = true })
+        eq(#w.etParts, 9, "frame slices")
+        ok(w.page and w.page.etParts, "parchment page")
+        local b = ET.UI.Button(w, "Go", 100, nil, "primary")
+        eq(#b.etParts, 3, "button caps")
         local c = ET.UI.C.text
         ok(c[1] < 0.5 and c[2] < 0.5 and c[3] < 0.5, "dark ink text")
         H.noErrors(env)
@@ -21,8 +24,7 @@ return {
         local ET2 = H.reboot(env)
         eq(ET2.UI.Theme(), "flat")
         local w = ET2.UI.Window("EnemyTrackerThemeTest2", 300, 200, "T")
-        no(w.etLeather, "no leather")
-        no(w.etSeal, "no seal")
+        no(w.etParts, "no textures")
         local c = ET2.UI.C.text
         ok(c[1] > 0.8, "light text")
         H.noErrors(env)
@@ -36,8 +38,15 @@ return {
         ET.UI.ApplyTheme("ledger")
     end },
 
-    { "the textures exist as 32-bit TGA files", function()
-        for _, n in ipairs({ "Leather", "Parchment", "Seal", "Ornament" }) do
+    { "every texture the style uses exists as a 32-bit TGA file", function()
+        local ET = H.boot()
+        local names = {}
+        for n, path in pairs(ET.UI.TEX) do
+            ok(path:find("AddOns.EnemyTracker.Media." .. n .. "$"), n .. " path")
+            names[#names + 1] = n
+        end
+        ok(#names >= 20, "the whole kit")
+        for _, n in ipairs(names) do
             local f = io.open("Media/" .. n .. ".tga", "rb")
             ok(f, n .. ".tga")
             local hdr = f:read(18)
