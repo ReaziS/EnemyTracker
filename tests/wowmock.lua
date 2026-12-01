@@ -296,6 +296,12 @@ function M.new(opts)
         if u.secretLooks then return M.SECRET, M.SECRET end
         return u.class:sub(1, 1) .. u.class:sub(2):lower(), u.class
     end
+    env.UnitRace = function(unit)
+        local u = U(unit)
+        if not u or not u.race then return nil end
+        if u.secretLooks then return M.SECRET, M.SECRET end
+        return u.race, u.race, 1
+    end
     env.GetGuildInfo = function(unit)
         local u = U(unit)
         if not u or not u.guild then return nil end

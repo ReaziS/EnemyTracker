@@ -5,7 +5,7 @@ local eq, ok, no = H.eq, H.ok, H.no
 
 local function gorbash(extra)
     local u = { name = "Gorbash", surname = "Grimfang", faction = "Horde", guid = "Player-gorbash",
-        level = 58, class = "WARRIOR", guild = "Iron Horde" }
+        level = 58, class = "WARRIOR", guild = "Iron Horde", race = "Orc" }
     for k, v in pairs(extra or {}) do u[k] = v end
     return u
 end
@@ -26,6 +26,7 @@ return {
         eq(l.level, 58)
         eq(l.class, "WARRIOR")
         eq(l.guild, "Iron Horde")
+        eq(l.race, "Orc", "race, for the portrait")
         local ET2 = H.reboot(env)
         eq(ET2:LooksOf("gorbash grimfang").guild, "Iron Horde", "kept")
     end },

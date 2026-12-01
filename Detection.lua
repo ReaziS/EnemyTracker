@@ -200,6 +200,11 @@ function ET:RememberLooks(key, unit)
     if type(class) == "string" and class:match(CLASS_TOKEN) and #class <= 20 and class ~= l.class then
         l.class, changed = class, true
     end
+    -- Race file token ("Orc", "NightElf", "Scourge"), for the portrait.
+    local _, race = call(UnitRace, unit)
+    if type(race) == "string" and race:match("^%u%a*$") and #race <= 24 and race ~= l.race then
+        l.race, changed = race, true
+    end
     -- No guild in the answer is not "no guild": the client may not have it
     -- yet, so a known guild is only replaced, never cleared.
     local guild = call(GetGuildInfo, unit)
