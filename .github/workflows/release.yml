@@ -7,17 +7,37 @@
 #   Secrets and variables > Actions > Secrets:   CF_API_KEY    (curseforge.com/account/api-tokens)
 #   Secrets and variables > Actions > Variables: CF_PROJECT_ID (number on the project page, "Project ID")
 # Without them the release is only published on GitHub.
+#
+# Check the CurseForge setup without releasing anything:
+#   Actions > release > Run workflow   (or: gh workflow run release)
 name: release
 
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  check-curseforge:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the token, project ID and game version
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
+        run: |
+          [ -n "$CF_API_KEY" ] || { echo "Secret CF_API_KEY is not set" >&2; exit 1; }
+          [[ "$CF_PROJECT_ID" =~ ^[0-9]+$ ]] || { echo "Variable CF_PROJECT_ID is not set or not a number" >&2; exit 1; }
+          bash tools/cf_game_versions.sh > /dev/null
+          echo "CurseForge setup looks fine; project $CF_PROJECT_ID"
+
   release:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,15 +75,7 @@ jobs:
             echo "CF_API_KEY or CF_PROJECT_ID not set: skipping CurseForge"
             exit 0
           fi
-          # Interface 16001 -> game version "1.60.1" (Forever).
-          iface=$(sed -n 's/^## Interface: *//p' EnemyTracker.toc | tr -d '\r')
-          gv="$((iface / 10000)).$((iface / 100 % 100)).$((iface % 100))"
-          ids=$(curl -sSf -H "X-Api-Token: $CF_API_KEY" https://wow.curseforge.com/api/game/versions \
-            | jq -c --arg n "$gv" '[.[] | select(.name == $n) | .id]')
-          if [ "$ids" = "[]" ]; then
-            echo "CurseForge has no game version $gv (interface $iface)" >&2
-            exit 1
-          fi
+          ids=$(bash tools/cf_game_versions.sh)
           case "$VERSION" in
             *alpha*) type=alpha ;;
             *beta*) type=beta ;;
@@ -77,4 +89,4 @@ jobs:
             -F "file=@dist/EnemyTracker-$VERSION.zip" \
             "https://wow.curseforge.com/api/projects/$CF_PROJECT_ID/upload-file"
           echo
-          echo "Uploaded to CurseForge for game version $gv"
+          echo "Uploaded to CurseForge"
