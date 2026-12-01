@@ -311,10 +311,26 @@ function M.new(opts)
     env.C_PlayerInfo = { ShouldDisplaySurname = function() return true end }
     env.UNKNOWNOBJECT = "Unknown"
 
+    local plateFrames = {}
     env.C_NamePlate = {
+        -- A frame per nameplate unit, as the client's; nil for a unit with no
+        -- plate or a plate kept from addons (u.forbiddenPlate).
+        GetNamePlateForUnit = function(unit)
+            local u = U(unit)
+            if not (u and type(unit) == "string" and unit:find("^nameplate%d+$")) or u.forbiddenPlate then return nil end
+            local f = plateFrames[unit]
+            if not f then
+                f = env.CreateFrame("Frame", nil, env.UIParent)
+                f.namePlateUnitToken = unit
+                plateFrames[unit] = f
+            end
+            return f
+        end,
         GetNamePlates = function()
             local list = {}
-            for i, unit in ipairs(s.plates) do list[i] = { namePlateUnitToken = unit } end
+            for i, unit in ipairs(s.plates) do
+                list[i] = env.C_NamePlate.GetNamePlateForUnit(unit) or { namePlateUnitToken = unit }
+            end
             return list
         end,
     }

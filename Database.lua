@@ -43,6 +43,7 @@ local DEFAULT_SETTINGS = {
     locked = true,
     debug = false,
     showFlags = true,           -- red flag in chat and unit tooltips
+    plateMarks = true,          -- flag over listed players' nameplates
     noteEnabled = true,         -- corner note with the player's description
     noteCorner = "BOTTOMRIGHT",
     noteScale = 1.0,

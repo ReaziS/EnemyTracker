@@ -20,6 +20,7 @@ Stats.lua
 Notifications.lua
 DescriptionNote.lua
 Flags.lua
+Plates.lua
 Groups.lua
 GroupSync.lua
 SharedList.lua
