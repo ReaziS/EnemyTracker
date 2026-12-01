@@ -272,7 +272,7 @@ function ET:SetDescription(name, text)
         return false
     end
     text = ET.Trim((type(text) == "string" and text or ""):gsub("%s+", " "))
-    entry.description = ET.Utf8Truncate(text, ET.DESCRIPTION_MAX)
+    entry.description = ET.Utf8Truncate((ET.FilterProfanity(text)), ET.DESCRIPTION_MAX)
     self:Print(string.format(entry.description == "" and L.DESC_CLEARED or L.DESC_SAVED, entry.name))
     self:Fire("BLACKLIST_CHANGED", key, "description")
     return true

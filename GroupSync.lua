@@ -141,7 +141,8 @@ end
 
 local function cleanDescription(s)
     s = s:gsub("[|%^]", ""):gsub("%c", " "):gsub("%s+", " ")
-    return ET.Utf8Truncate(ET.Trim(s), ET.DESCRIPTION_MAX)
+    -- Masked here too: a member on an older version may still send it.
+    return ET.Utf8Truncate(ET.Trim((ET.FilterProfanity(s))), ET.DESCRIPTION_MAX)
 end
 
 -- Splits s into pieces of at most n bytes without cutting a UTF-8 character.

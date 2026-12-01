@@ -12,6 +12,7 @@
 Core.lua
 Style.lua
 Locale.lua
+Profanity.lua
 Database.lua
 Sound.lua
 Detection.lua
