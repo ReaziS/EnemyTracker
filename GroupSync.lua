@@ -1,4 +1,4 @@
--- Enemy Tracker: list exchange inside a shared group.
+-- Know Your Enemy: list exchange inside a shared group.
 --
 -- Every member keeps a copy of the group's list in g.records, keyed like the
 -- blacklist (NameKey), so one player appears once however many members added

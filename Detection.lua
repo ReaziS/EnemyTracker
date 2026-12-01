@@ -1,4 +1,4 @@
--- Enemy Tracker: detection of blacklisted players through client-provided units.
+-- Know Your Enemy: detection of blacklisted players through client-provided units.
 -- Sources: nameplates, target, mouseover, focus, target-of-target,
 -- focus-target, group members and their targets, and nearby combat log
 -- events. No hidden data, no world scan.

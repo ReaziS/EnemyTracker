@@ -2,19 +2,19 @@
 
 Paste into the project settings on CurseForge. Not part of the addon.
 
-- **Name:** Enemy Tracker
+- **Name:** Know Your Enemy
 - **Summary:** Warns you when players you marked are nearby, keeps notes on them, and lets friends share their lists.
 - **Category:** PvP (also: Chat & Communication, Combat)
 - **Game version / flavor:** 1.60.1, Forever
 - **License:** MIT
 - **Source:** https://github.com/ReaziS/EnemyTracker
-- **Avatar:** `docs/curseforge/avatar.png` (400×400, the "ET" monogram, made by `tools/make_avatar.ps1`)
+- **Avatar:** `docs/curseforge/avatar.png` (400×400, the skull wax seal in a bronze ring, made with the textures by `tools/textures/make.ps1`)
 
 ---
 
 ## Description
 
-**Enemy Tracker** is a world PvP awareness addon for **WoW Forever**. Mark players who keep ganking you, and the addon tells you when one of them shows up nearby, so you are never caught by surprise.
+**Know Your Enemy** is a world PvP awareness addon for **WoW Forever**. Mark players who keep ganking you, and the addon tells you when one of them shows up nearby, so you are never caught by surprise.
 
 ### Features
 
@@ -32,7 +32,7 @@ Paste into the project settings on CurseForge. Not part of the addon.
 
 1. Turn on **enemy nameplates** (`V`). They are the main way players are detected.
 2. Open the dashboard with the minimap button or `/et show`.
-3. Add players, and change the alert options in Options > AddOns > Enemy Tracker.
+3. Add players, and change the alert options in Options > AddOns > Know Your Enemy.
 
 ### Commands
 
@@ -58,7 +58,7 @@ Paste into the project settings on CurseForge. Not part of the addon.
 
 ## Описание (русский)
 
-**Enemy Tracker** — аддон для **WoW Forever**, который предупреждает о PvP-опасности в открытом мире. Отмечайте игроков, которые вас постоянно ганкают, и аддон сообщит, когда кто-то из них окажется рядом.
+**Know Your Enemy** — аддон для **WoW Forever**, который предупреждает о PvP-опасности в открытом мире. Отмечайте игроков, которые вас постоянно ганкают, и аддон сообщит, когда кто-то из них окажется рядом.
 
 - **Личный список игроков.** Добавляйте цель (`/et add`), игрока по имени (`/et add Имя Фамилия`) или через меню правой кнопки мыши.
 - **Предупреждение, когда они рядом.** Используются только данные, которые игра и так показывает: таблички над головой, цель, наведение мыши, фокус, цели участников группы. Всплывает уведомление со звуком; клик по нему берёт игрока в цель (вне боя).

@@ -1,4 +1,4 @@
--- Enemy Tracker: visual style shared by every window.
+-- Know Your Enemy: visual style shared by every window.
 --
 -- Two themes, picked once per session from the "old interface" option (a
 -- switch costs a reload, as windows are built once):
@@ -23,7 +23,7 @@ local MEDIA = "Interface\\AddOns\\EnemyTracker\\Media\\"
 UI.TEX = {}
 for _, n in ipairs({ "Frame", "ListPanel", "Page", "Card", "RowSelected", "Search", "Input", "Dropdown",
     "ButtonRed", "ButtonDark", "SealDivider", "Seal", "Horde", "Alliance", "WarnActive", "Warn",
-    "IconKills", "IconDeaths", "IconSeen", "IconNotes", "IconPlus", "IconGear", "Portraits", "Flag" }) do
+    "IconKills", "IconDeaths", "IconSeen", "IconNotes", "IconPlus", "IconGear", "Portraits", "Flag", "Icon" }) do
     UI.TEX[n] = MEDIA .. n
 end
 

@@ -1,4 +1,4 @@
--- Enemy Tracker: settings panel in the standard Interface > AddOns options.
+-- Know Your Enemy: settings panel in the standard Interface > AddOns options.
 -- Every control applies immediately (no /reload) and is saved in SavedVariables.
 local _, ET = ...
 local L = ET.L
@@ -112,7 +112,7 @@ end
 
 local function build()
     panel = CreateFrame("Frame", "EnemyTrackerOptionsPanel")
-    panel.name = "Enemy Tracker"
+    panel.name = "Know Your Enemy"
 
     -- The settings are taller than the window: they sit on a page that
     -- scrolls (mouse wheel or the bar on the right).
@@ -134,7 +134,7 @@ local function build()
 
     local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", 16, -16)
-    title:SetText("Enemy Tracker " .. ET.version)
+    title:SetText("Know Your Enemy " .. ET.version)
 
     local y = -48
     checkbox(page, 16, y, L.OPT_SCAN, "scanEnabled", function(v) ET:SetScanning(v) end); y = y - 28

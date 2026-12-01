@@ -1,4 +1,4 @@
--- Enemy Tracker: core namespace, event dispatch, internal callbacks, utilities.
+-- Know Your Enemy: core namespace, event dispatch, internal callbacks, utilities.
 local ADDON_NAME, ET = ...
 _G.EnemyTracker = ET -- exposed for debugging (/dump EnemyTracker)
 
@@ -71,7 +71,7 @@ end
 -------------------------------------------------------------------------------
 -- Output
 -------------------------------------------------------------------------------
-local PREFIX = "|cffff3030Enemy Tracker|r: "
+local PREFIX = "|cffff3030Know Your Enemy|r: "
 
 function ET:Print(...)
     local parts = {}

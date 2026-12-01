@@ -1,4 +1,4 @@
--- Enemy Tracker: SavedVariables, blacklist storage and per-player statistics.
+-- Know Your Enemy: SavedVariables, blacklist storage and per-player statistics.
 --
 -- Data model (schemaVersion 2). The model is plain data, independent of the
 -- UI, so a list can later be exported, shared and merged:

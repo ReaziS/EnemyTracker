@@ -1,4 +1,4 @@
--- Enemy Tracker: a mark over the nameplate of listed players, so they stand
+-- Know Your Enemy: a mark over the nameplate of listed players, so they stand
 -- out in a crowd. Players of the other faction get the red flag; players of
 -- your own faction (who stay quiet with "enemies only") a grey one.
 -- The mark is a plain texture frame on the client's nameplate: not secure,

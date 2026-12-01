@@ -1,4 +1,4 @@
--- Enemy Tracker: small note with the player's description, shown in a
+-- Know Your Enemy: small note with the player's description, shown in a
 -- screen corner when a blacklisted player of the opposing faction is
 -- detected. Nothing is shown for an empty description.
 local _, ET = ...

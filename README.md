@@ -1,6 +1,6 @@
-# Enemy Tracker (WoW Forever)
+# Know Your Enemy (WoW Forever)
 
-Addon for **WoW Forever (Camelot, interface 16001)**. You keep a personal blacklist of players. The addon detects them nearby using only data the client already provides, alerts you with a RareScanner-style toast and a sound, counts how many are nearby right now, and keeps kill statistics for each player. A minimap button opens the dashboard. Shared groups let friends pool their lists without any server.
+*Formerly Enemy Tracker.* Addon for **WoW Forever (Camelot, interface 16001)**. You keep a personal blacklist of players. The addon detects them nearby using only data the client already provides, alerts you with a RareScanner-style toast and a sound, counts how many are nearby right now, and keeps kill statistics for each player. A minimap button opens the dashboard. Shared groups let friends pool their lists without any server.
 
 **Status (v0.4.0):** checked against a mock of the Forever client API (`tests/`, run under LuaJIT). **Not yet verified in the WoW Forever client.** The spec says a feature isn't done until it's verified in the game, so use the in-game checklist below. Upgrading from v0.1.1 converts the saved data to schema 2; v0.1.1 cannot read it back.
 
@@ -18,7 +18,7 @@ Turn on **enemy nameplates** (`V`, or Options > Interface > Names). Nameplates a
 |---|---|
 | `/et add First Surname` | Add a player by full name (also `First-Surname`). If the client has not reported that player this session (nearby, group, chat), the addon warns and asks before adding |
 | `/et add` | Add your current target (also `/et addtarget`) |
-| Right-click a player | Add to / remove from Enemy Tracker. Works on unit frames, target frame, party/raid frames and names in chat |
+| Right-click a player | Add to / remove from Know Your Enemy. Works on unit frames, target frame, party/raid frames and names in chat |
 | `/et remove First Surname` | Remove a player, after confirmation. Deletes their stats too |
 | `/et clear First Surname` | Reset kill stats, after confirmation. The player stays in the list and "last seen" is kept |
 | `/et note First Surname [text]` | Set the player's description (one per player, up to 200 characters); no text clears it. Also editable in the dashboard |
@@ -37,7 +37,7 @@ Turn on **enemy nameplates** (`V`, or Options > Interface > Names). Nameplates a
 | `/et lang auto`, `/et lang en`, `/et lang ru` | Addon language: as the game client, English or Russian (also in the options). Messages switch at once; the addon offers a reload so every window follows |
 | `/et debug` | Toggle diagnostic logging |
 
-Settings live under Esc > Options > AddOns > Enemy Tracker. Changes apply immediately and are saved.
+Settings live under Esc > Options > AddOns > Know Your Enemy. Changes apply immediately and are saved.
 
 ## How it works
 
@@ -140,7 +140,7 @@ The mock can't prove rendering, real secure-template behaviour or real event pay
 4. If the repository has the secret `CF_API_KEY` (a CurseForge API token) and the variable `CF_PROJECT_ID`, the same zip is uploaded to CurseForge for the game version matching `## Interface:` (16001 → 1.60.1, Forever). The CurseForge app then offers the update to everyone who installed the addon.
 5. To check the CurseForge setup without releasing anything, run the workflow by hand (Actions > release > Run workflow, or `gh workflow run release`). It checks the token, the project ID and that CurseForge knows the game version, and its log names the flavor (Forever).
 
-The CurseForge page text and avatar are in `docs/curseforge/` (`tools/make_avatar.ps1` redraws the avatar).
+The CurseForge page text and avatar are in `docs/curseforge/` (`tools/textures/make.ps1` redraws the avatar with the textures).
 
 ## In-game acceptance checklist (§14)
 

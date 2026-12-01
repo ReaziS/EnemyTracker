@@ -13,7 +13,7 @@ return {
     { "registers the options panel in Interface > AddOns", function()
         local _, env = H.boot()
         eq(#env._state.settingsCategories, 1)
-        eq(env._state.settingsCategories[1].name, "Enemy Tracker")
+        eq(env._state.settingsCategories[1].name, "Know Your Enemy")
     end },
 
     { "fills default settings on an empty SavedVariables", function()

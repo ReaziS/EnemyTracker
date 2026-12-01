@@ -1,4 +1,4 @@
--- Enemy Tracker: red flag next to blacklisted players, whatever their faction.
+-- Know Your Enemy: red flag next to blacklisted players, whatever their faction.
 --
 --  * Chat (say, yell, whispers both ways, party, raid, guild, channels...):
 --    the message gets a flag in front, through ChatFrame_AddMessageEventFilter

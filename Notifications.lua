@@ -1,4 +1,4 @@
--- Enemy Tracker: RareScanner-style alerts for detected blacklisted players.
+-- Know Your Enemy: RareScanner-style alerts for detected blacklisted players.
 --
 -- Targeting: WoW Forever has no addon-callable TargetUnit(), so each alert gets
 -- a secure overlay button (SecureActionButtonTemplate, macro "/targetexact

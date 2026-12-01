@@ -1,4 +1,4 @@
--- Enemy Tracker: profanity filter for descriptions.
+-- Know Your Enemy: profanity filter for descriptions.
 -- Group descriptions travel as logged addon messages, which Blizzard keeps
 -- like chat and can act on when reported, so swear words are masked before
 -- a description is saved or shown: the first letter stays, the rest become

@@ -1,4 +1,4 @@
--- Enemy Tracker: round minimap button (left-click: dashboard, right-click: settings,
+-- Know Your Enemy: round minimap button (left-click: dashboard, right-click: settings,
 -- drag: move around the minimap edge; angle saved).
 local _, ET = ...
 local L = ET.L
@@ -60,7 +60,7 @@ local function create()
     button:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
     button:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("Enemy Tracker")
+        GameTooltip:AddLine("Know Your Enemy")
         GameTooltip:AddLine(string.format(L.COUNTER, ET:NearbyCount()), 1, 0.3, 0.3)
         GameTooltip:AddLine(L.MINIMAP_TIP_LEFT, 1, 1, 1)
         GameTooltip:AddLine(L.MINIMAP_TIP_RIGHT, 1, 1, 1)

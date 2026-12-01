@@ -1,4 +1,4 @@
--- Enemy Tracker: alert sounds.
+-- Know Your Enemy: alert sounds.
 -- WoW has no per-sound volume control: PlaySound only takes a channel, whose
 -- volume is set in the game's own sound options. We offer channel choice
 -- instead of a fake volume slider (see README "Sound volume").
