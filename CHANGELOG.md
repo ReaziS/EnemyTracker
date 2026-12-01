@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0
+
+- **New name: Know Your Enemy** (was Enemy Tracker), with a new icon: the skull wax seal. Your lists, settings and the `/et` command stay as they were.
+- **Journal look, redrawn:** every window now follows the bounty hunter's journal: a leather cover with a wax seal and a forged close button, parchment pages, red-wax and leather buttons in bronze frames.
+- **Dashboard:** search and a faction select over the list; each player has a race portrait with the faction emblem and class icon on its corners, when they were last seen ("3 h ago", "2 d ago", "long ago" with a date) and kills, and a warning sign while they are near. The page of the selected player shows the portrait, faction, level, class and guild, kills each way and a larger box for the description.
+- **Race portraits:** the race of listed players is remembered when seen.
+- **Players of your own faction** show their description in the list instead of a dash.
+- **Alerts** are parchment notices sealed in red wax.
+- The options scroll, so nothing falls off the bottom of the window.
+
 ## 0.5.0
 
 - **Ledger look:** windows are now a leather-bound book with parchment pages, a wax seal and a gold ornament, on our own textures. The old flat look is still there: tick **Old interface** in the options (it takes a reload).
