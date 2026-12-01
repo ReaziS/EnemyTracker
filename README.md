@@ -31,7 +31,11 @@
 
 ## Screenshots
 
-Screenshots are coming soon.
+<p align="center">
+  <img src="docs/screenshots/journal.jpg" width="49%" alt="The journal: a player's page with race portrait, faction, level, class and the note">
+  <img src="docs/screenshots/journal-own-faction.jpg" width="49%" alt="The journal list: race portraits with faction emblems and class icons, notes under the names">
+</p>
+<p align="center"><sub>The journal: your list on the left, the selected player's page on the right, the nearby counter at the top.</sub></p>
 
 ## Install
 
