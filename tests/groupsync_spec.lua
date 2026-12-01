@@ -624,4 +624,58 @@ return {
         a.ET:LeaveGroup(GID)
         eq(a.ET:GroupOnlineCount(GID), 0)
     end },
+
+    { "members get the race, class and level of shared players, for the portrait", function()
+        math.randomseed(17)
+        local a, b = client("Anna", "Kova"), client("Boris", "Lebed")
+        a.ET:AddEnemy("Ivan Petrov")
+        H.target(a.env, { name = "Ivan", surname = "Petrov", faction = "Horde", guid = "Player-ivan",
+            level = 58, class = "WARRIOR", race = "Orc", guild = "Iron Horde" })
+        found(a)
+        mock.mesh(envs(a, b), 2)
+        b.ET:JoinGroup(GID)
+        mock.mesh(envs(a, b), 30)
+        local l = b.ET:LooksOf("ivan petrov")
+        ok(l, "B knows what Ivan looks like")
+        eq(l.race, "Orc")
+        eq(l.class, "WARRIOR")
+        eq(l.level, 58)
+        no(l.guild, "the guild is not shared")
+        H.noErrors(a.env) H.noErrors(b.env)
+    end },
+
+    { "a player seen after being shared sends their looks to the group", function()
+        math.randomseed(18)
+        local a, b = client("Anna", "Kova"), client("Boris", "Lebed")
+        found(a)
+        mock.mesh(envs(a, b), 2)
+        b.ET:JoinGroup(GID)
+        mock.mesh(envs(a, b), 20)
+        a.ET:AddEnemy("Ivan Petrov")
+        mock.mesh(envs(a, b), 5)
+        ok(rec(b, "ivan petrov"))
+        no(b.ET:LooksOf("ivan petrov"), "nobody has seen him yet")
+        H.target(a.env, { name = "Ivan", surname = "Petrov", faction = "Horde", guid = "Player-ivan",
+            level = 60, class = "ROGUE", race = "Scourge" })
+        mock.mesh(envs(a, b), 5)
+        eq(b.ET:LooksOf("ivan petrov").race, "Scourge")
+        eq(b.ET:LooksOf("ivan petrov").class, "ROGUE")
+    end },
+
+    { "looks of players the group does not list, or with bad fields, are ignored", function()
+        local a = client("Anna", "Kova")
+        found(a)
+        mock.mesh(envs(a), 2)
+        inject(a, "Bad-Guy", "1L" .. os.time() .. "^Orc^WARRIOR^60^Olga Smirnova")
+        no(a.ET:LooksOf("olga smirnova"), "not in the group")
+        inject(a, "Bad-Guy", record(os.time(), "Olga Smirnova"))
+        inject(a, "Bad-Guy", "1L" .. os.time() .. "^orc|cff^war rior^60^Olga Smirnova")
+        no(a.ET:LooksOf("olga smirnova"), "bad tokens")
+        inject(a, "Bad-Guy", "1L" .. os.time() .. "^Orc^WARRIOR^60^Olga Smirnova")
+        eq(a.ET:LooksOf("olga smirnova").race, "Orc")
+        inject(a, "Bad-Guy", "1L" .. (os.time() - 100) .. "^Tauren^WARRIOR^20^Olga Smirnova")
+        eq(a.ET:LooksOf("olga smirnova").race, "Orc", "an older sighting does not replace a newer one")
+        eq(a.ET:LooksOf("olga smirnova").level, 60)
+        H.noErrors(a.env)
+    end },
 }

@@ -15,6 +15,7 @@
 --   Q<digest>                 I just connected; my copy has this digest
 --   B<requester>              I am answering <requester>; others stand down
 --   R<at>^<del>^<fac>^<by>^<name>^<desc>   one record
+--   L<at>^<race>^<class>^<level>^<name>     what a listed player looks like
 --   E<requester>^<digest>     end of my answer; my digest after it
 --   W                         anyone here? (sent when joining someone's group)
 --   H                         here (answer to W)
@@ -365,15 +366,34 @@ local function encodeRecord(rec)
     }, SEP)
 end
 
+-- "L" carries what a listed player looks like (race, class, level), so the
+-- journal shows their portrait and class icon to members who never saw them.
+-- It travels apart from the record: looks are not part of the digest, and
+-- older versions ignore "L" without breaking the sync.
+local function encodeLooks(key, rec)
+    local l = ET.db.looks[key]
+    if not l or rec.del or not (l.race or l.class) then return nil end
+    return "L" .. table.concat({
+        math.floor(tonumber(l.at) or time()), l.race or "", l.class or "", l.level or "", rec.name,
+    }, SEP)
+end
+
 function ET:BroadcastRecord(id, key)
     local g, rt = self.db.groups[id], runtime[id]
     local rec = g and g.records[key]
-    if rec and rt and rt.ready then send(id, encodeRecord(rec)) end
+    if not (rec and rt and rt.ready) then return end
+    send(id, encodeRecord(rec))
+    local looks = encodeLooks(key, rec)
+    if looks then send(id, looks) end
 end
 
 local function sendAll(id)
     local g = ET.db.groups[id]
-    for _, rec in pairs(g and g.records or {}) do send(id, encodeRecord(rec), nil, true) end
+    for key, rec in pairs(g and g.records or {}) do
+        send(id, encodeRecord(rec), nil, true)
+        local looks = encodeLooks(key, rec)
+        if looks then send(id, looks, nil, true) end
+    end
 end
 
 -------------------------------------------------------------------------------
@@ -474,6 +494,30 @@ handlers.R = function(id, sender, body) -- also "S", see below
     ET:MergeGroupRecord(id, key, rec)
 end
 handlers.S = handlers.R
+
+-- Looks of a player the group lists. Fills what we do not know; what we
+-- know is replaced only by a newer sighting.
+handlers.L = function(id, sender, body)
+    local at, race, class, level, name = body:match("^L(%d+)%^([^%^]*)%^([^%^]*)%^([^%^]*)%^([^%^]+)$")
+    at = tonumber(at)
+    if not at or at < 1e9 or at > time() + FUTURE_SLACK then return end
+    local key = ET.NameKey(ET.NormalizeName(name))
+    local rec = key and ET.db.groups[id].records[key]
+    if not rec or rec.del then return end -- only players this group lists
+    race = race ~= "" and ET.IsRaceToken(race) and race or nil
+    class = class ~= "" and ET.IsClassToken(class) and class or nil
+    level = tonumber(level)
+    if not ET.IsLooksLevel(level) then level = nil end
+    if not (race or class) then return end
+    local l = ET:LooksEntry(key)
+    local newer = not l.at or at > l.at
+    local changed = false
+    if race and race ~= l.race and (newer or not l.race) then l.race, changed = race, true end
+    if class and class ~= l.class and (newer or not l.class) then l.class, changed = class, true end
+    if level and level ~= l.level and (newer or not l.level) then l.level, changed = level, true end
+    if newer then l.at = at end
+    if changed then ET:Fire("LOOKS_CHANGED", key, "group") end
+end
 
 handlers.E = function(id, sender, body)
     local requester, digest = body:match("^E([^%^]+)%^(.+)$")
@@ -629,6 +673,23 @@ C_Timer.NewTicker(RESYNC_EVERY, function()
     for id, g in pairs(ET.db.groups) do
         local rt = runtime[id]
         if rt and rt.ready and g.verified ~= false then send(id, "Q" .. ET:GroupDigest(id)) end
+    end
+end)
+
+-- Seeing a listed player tells the groups that list them what they look
+-- like; at most once a minute per player (a level-up is not urgent).
+local looksSentAt = {}
+ET:On("LOOKS_CHANGED", function(key, how)
+    if how ~= "seen" then return end
+    local now = GetTime()
+    if looksSentAt[key] and now - looksSentAt[key] < 60 then return end
+    for id, g in pairs(ET.db.groups) do
+        local rec, rt = g.records[key], runtime[id]
+        local looks = rec and rt and rt.ready and encodeLooks(key, rec)
+        if looks then
+            looksSentAt[key] = now
+            send(id, looks)
+        end
     end
 end)
 

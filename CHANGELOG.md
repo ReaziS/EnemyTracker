@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Shared groups pass on what players look like:** race, class and level go to the other members, so a player added by a friend shows the race portrait and class icon without you having seen them. Members on older versions keep syncing; they just do not get the portraits.
+
 ## 0.6.0
 
 - **New name: Know Your Enemy** (was Enemy Tracker), with a new icon: the skull wax seal. Your lists, settings and the `/et` command stay as they were.

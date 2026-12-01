@@ -176,7 +176,8 @@ function ET:LooksOf(key)
     return key and self.db.looks[key] or nil
 end
 
-function ET:RememberLooks(key, unit)
+-- The looks entry for key, created (evicting the oldest when full) if needed.
+function ET:LooksEntry(key)
     local looks = self.db.looks
     local l = looks[key]
     if not l then
@@ -189,20 +190,36 @@ function ET:RememberLooks(key, unit)
         l = {}
         looks[key] = l
     end
+    return l
+end
+
+function ET.IsClassToken(class)
+    return type(class) == "string" and #class <= 20 and class:match(CLASS_TOKEN) ~= nil
+end
+
+function ET.IsRaceToken(race)
+    return type(race) == "string" and #race <= 24 and race:match("^%u%a*$") ~= nil
+end
+
+function ET.IsLooksLevel(level)
+    return type(level) == "number" and level ~= 0 and level == math.floor(level) and level >= -1 and level < 1000
+end
+
+function ET:RememberLooks(key, unit)
+    local l = self:LooksEntry(key)
     local changed = false
     local level = call(UnitLevel, unit)
     -- -1: too high to tell ("??"); 0: not known yet.
-    if type(level) == "number" and level ~= 0 and level == math.floor(level) and level >= -1 and level < 1000
-        and level ~= l.level then
+    if ET.IsLooksLevel(level) and level ~= l.level then
         l.level, changed = level, true
     end
     local _, class = call(UnitClass, unit)
-    if type(class) == "string" and class:match(CLASS_TOKEN) and #class <= 20 and class ~= l.class then
+    if ET.IsClassToken(class) and class ~= l.class then
         l.class, changed = class, true
     end
     -- Race file token ("Orc", "NightElf", "Scourge"), for the portrait.
     local _, race = call(UnitRace, unit)
-    if type(race) == "string" and race:match("^%u%a*$") and #race <= 24 and race ~= l.race then
+    if ET.IsRaceToken(race) and race ~= l.race then
         l.race, changed = race, true
     end
     -- No guild in the answer is not "no guild": the client may not have it
@@ -213,7 +230,7 @@ function ET:RememberLooks(key, unit)
         if guild ~= l.guild then l.guild, changed = guild, true end
     end
     l.at = time()
-    if changed then self:Fire("LOOKS_CHANGED", key) end
+    if changed then self:Fire("LOOKS_CHANGED", key, "seen") end
 end
 
 -- "ffc69b6d"-style colour of a class token, or nil.
