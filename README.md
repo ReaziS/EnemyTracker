@@ -81,10 +81,9 @@ A group pools the lists of everyone in it. Create one, give its ID to people you
 
 Forever reportedly applies Retail's Midnight addon restrictions. That's a third-party report of a Blizzard developer-Discord remark, not an official post. The addon is defensive about this:
 
-- **Combat log.** The addon tries to register `COMBAT_LOG_EVENT_UNFILTERED` once. If the client refuses:
-  - kill statistics and the combat-log detection source switch off;
-  - the dashboard and options say so;
-  - nothing else is affected.
+- **Combat log.** The addon tries to register `COMBAT_LOG_EVENT_UNFILTERED` once, as a detection source only. If the client refuses:
+  - the combat-log detection source switches off and the options say so;
+  - kill statistics are unaffected: they use `PARTY_KILL` and the death recap.
 
   It never tries to read the combat log any other way, such as by parsing the chat tab. `PLAYER_DEAD` is registered separately.
 - **Hidden ("secret") values.** Every unit read goes through `ET.PlayerName()`, which treats secret values from `UnitExists`, `UnitIsPlayer` or `UnitName` as "no data" (using `issecretvalue` when the client has it). Hidden names are never compared or stored. Combat-log events with secret GUIDs or flags are skipped.
@@ -101,15 +100,12 @@ Interface number, Lua version and menu API come from other Forever addons' publi
    - Alerts raised during combat still appear and play the sound, with the hint *"In combat: click after combat to target"*.
    - The overlays reattach when combat ends.
    - Targeting only works if the player is within the client's targeting range.
-2. **"They killed me".** The combat log doesn't name your killer directly. It's counted only when both of these happen within 2 seconds of each other:
-   - a damage event from that blacklisted player to you with **overkill > 0** (the killing blow);
-   - your death (`PLAYER_DEAD` or `UNIT_DIED` for you).
+2. **"They killed me"** (no combat log on Forever). On `PLAYER_DEAD` the game's death recap is read; its id comes in the "You died" system message. The killing blow (the hit with overkill, else the first one) names the killer. It counts only when:
+   - you died in a fight (or within 5 seconds of one ending): out of a fight the recap can still hold an old fight's hits;
+   - the killer is a player you saw this session, by GUID, or by name (the recap may leave the surname off; a first name several players share counts for nobody).
 
-   **Not counted, because the data is ambiguous:**
-   - a hit that was exactly lethal (overkill 0);
-   - kills by pets, totems or guardians (the combat log doesn't give their owner);
-   - deaths with no logged killing blow.
-3. **"I killed them"** counts only `PARTY_KILL` events where you are the source and the blacklisted player is the target. Killing blows by your pet aren't counted.
+   Two deaths to the same player within 30 minutes, who is not on your list, bring up a question whether to add them (once per player per session). Mobs, pets and guards never count.
+3. **"I killed them"** counts `PARTY_KILL` events (attacker GUID, victim GUID) where the attacker is you or your pet, and the victim is a listed player you saw. Not verified in the game: that Forever fires `PARTY_KILL` with these arguments, and that recap hits carry a readable `sourceGUID` (without one, the name is used).
 4. **Sound volume.** WoW can't set the volume of a single sound. Instead of a fake slider, there's a **sound channel** choice. The options panel shows that channel's current effective volume, which you change in the game's sound settings.
 5. **Minimap.** Ordinary players don't show on the minimap in a way addons can read, and Classic-family clients don't have vignettes. So the minimap isn't a detection source.
 6. **Range.** Detection is limited to what the client reports: nameplate range (the `nameplateMaxDistance` setting), your target, mouseover, group targets and combat-log range. The addon never claims full-zone coverage. There's no world scan and no workaround for client limits.

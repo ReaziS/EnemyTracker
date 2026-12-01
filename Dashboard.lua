@@ -372,7 +372,7 @@ local function create()
     frame.note = note
 
     frame:SetScript("OnShow", function()
-        note:SetText(ET.combatLogAvailable == false and L.STATS_UNAVAILABLE or L.STATS_NOTE)
+        note:SetText(L.STATS_NOTE)
         refresh()
     end)
     ET.RestorePosition(frame, ET.db.positions.dashboard, "CENTER", 0, 0)

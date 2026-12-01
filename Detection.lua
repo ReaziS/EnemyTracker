@@ -242,6 +242,8 @@ function ET:ObserveUnit(unit, source)
     self:RememberName(name)
     if not scanning() then return end
     local faction = ET.UnitFaction(unit)
+    -- Any player, listed or not: kills and deaths name players by GUID.
+    if self.RememberGuid then self:RememberGuid(UnitGUID(unit), name, faction) end
     self:ObserveName(name, source, faction, not faction and unitFriendly(unit) or nil)
     local key = ET.NameKey(name)
     if key and self:GetTracked(key) then self:RememberLooks(key, unit) end

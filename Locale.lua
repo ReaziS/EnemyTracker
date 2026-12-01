@@ -141,8 +141,8 @@ local EN = {
     BTN_SAVE = "Save",
     DESCRIPTION = "Description",
     SCANNING = "Scanning",
-    STATS_NOTE = "Kills are counted only when confirmed by the combat log (killing blow).",
-    STATS_UNAVAILABLE = "This client does not give addons the combat log, so kill statistics are not recorded.",
+    STATS_NOTE = "Kills count your (or your pet's) killing blows; deaths, the killing blow in your death recap, by a player you saw.",
+    KILLER_ASK = "%s has killed you %d times in a short while.\nAdd them to your list?",
     OPT_COMBATLOG_UNAVAILABLE = "(not available on this client)",
 
     -- Minimap
@@ -350,8 +350,8 @@ local RU = {
     BTN_SAVE = "Сохранить",
     DESCRIPTION = "Описание",
     SCANNING = "Сканирование",
-    STATS_NOTE = "Убийства учитываются только при подтверждении журналом боя (смертельный удар).",
-    STATS_UNAVAILABLE = "Клиент не даёт аддонам доступ к журналу боя, поэтому статистика убийств не ведётся.",
+    STATS_NOTE = "Убийства: ваш смертельный удар (или питомца). Смерти: смертельный удар из окна «причина смерти», от игрока, которого вы видели.",
+    KILLER_ASK = "%s убил вас %d раза за короткое время.\nДобавить его в список?",
     OPT_COMBATLOG_UNAVAILABLE = "(недоступно в этом клиенте)",
 
     MINIMAP_TIP_LEFT = "ЛКМ: Dashboard",

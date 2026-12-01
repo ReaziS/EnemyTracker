@@ -306,6 +306,13 @@ function M.new(opts)
         WARRIOR = { colorStr = "ffc69b6d" }, ROGUE = { colorStr = "fffff468" }, MAGE = { colorStr = "ff3fc7eb" },
     }
     env.LOCALIZED_CLASS_NAMES_MALE = { WARRIOR = "Warrior", ROGUE = "Rogue", MAGE = "Mage" }
+    -- Death recap: s.recaps[id] = { { sourceName, sourceGUID, overkill }, ... }
+    env.C_DeathRecap = {
+        GetRecapEvents = function(id)
+            s.recaps = s.recaps or {}
+            return s.recaps[id or s.lastRecap]
+        end,
+    }
     env.UnitIsVisible = function(unit) local u = U(unit); return u ~= nil and u.visible ~= false end
     env.UnitIsUnit = function(a, b) return U(a) ~= nil and U(a) == U(b) end
     env.C_PlayerInfo = { ShouldDisplaySurname = function() return true end }
