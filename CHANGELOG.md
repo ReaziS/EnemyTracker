@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+- **Ledger look:** windows are now a leather-bound book with parchment pages, a wax seal and a gold ornament, on our own textures. The old flat look is still there: tick **Old interface** in the options (it takes a reload).
+- **Kill statistics are back** without the combat log: your (or your pet's) killing blows on listed players, and deaths whose killing blow in the death recap is a listed player you saw.
+- **Repeat killers:** a player not on your list who kills you twice within 30 minutes brings up a question whether to add them.
+- **Nameplate flag** over listed players, to spot them in a crowd (can be turned off in the options).
+- **Level, class and guild** of listed players are remembered when seen; names in the list are shown in class colour with the level.
+- **Swear filter:** swear words in descriptions are masked, including descriptions shared by groups.
+
 ## 0.4.0
 
 - **Alert about:** choose who raises alerts: enemies only (default), everyone, or nobody. Players of your own faction on your list are still tracked and flagged, but stay quiet with "enemies only".
