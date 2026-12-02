@@ -25,7 +25,7 @@ Paste into the project settings on CurseForge. Not part of the addon.
 - **Notes.** Write a short description of each player ("camps the flight master"). It is shown in a small corner note when they are detected.
 - **Red flag.** Listed players are marked with a red flag in chat and in their tooltip.
 - **Kill statistics,** when the game lets addons read the combat log. On Forever it currently does not, so this part is switched off there.
-- **Shared lists with friends.** Create a group and give its ID to people you trust. Members' lists are combined automatically over a hidden chat channel. No server or website is involved. Only the name, faction, description, race, class and level of listed players are shared; your statistics are not.
+- **Shared lists with friends.** Create a group and give its ID to people you trust. Members' lists are combined automatically over a hidden chat channel. No server or website is involved. Only the name, faction, description, race, class, level and guild of listed players are shared; your statistics are not.
 - **English and Russian.**
 
 ### Getting started

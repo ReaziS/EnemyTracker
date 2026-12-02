@@ -2,7 +2,7 @@
 ## Title: Foe Ledger
 ## Notes: Personal blacklist of players: warns when they are nearby, keeps notes on them, shares lists with friends.
 ## Notes-ruRU: Личный чёрный список игроков: предупреждает, когда они рядом, хранит заметки о них, делится списками с друзьями.
-## Version: 0.6.0
+## Version: 0.7.0
 ## Author: ReaziS
 ## X-License: MIT
 ## X-Website: https://github.com/ReaziS/EnemyTracker

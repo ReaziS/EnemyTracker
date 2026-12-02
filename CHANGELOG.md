@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
 - **New name: Foe Ledger** (was Know Your Enemy). Your lists, settings, groups and the `/et` command stay as they were.
-- **Shared groups pass on what players look like:** race, class and level go to the other members, so a player added by a friend shows the race portrait and class icon without you having seen them. Members on older versions keep syncing; they just do not get the portraits.
+- **Shared groups pass on what players look like:** race, class, level and guild go to the other members, so a player added by a friend shows the race portrait, class icon, level and guild without you having seen them. Players already shared before this version catch up too, within a few minutes of both of you being online. Members on older versions keep syncing; they just do not get the portraits.
+- **Class medallions:** painted round class icons for hunters, shamans, druids, paladins and rogues in the journal; the other classes keep the game's class circles for now.
 
 ## 0.6.0
 

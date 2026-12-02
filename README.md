@@ -86,7 +86,7 @@ A group pools the lists of everyone in it; you can be in up to three.
 
 - **Create** a group in the groups window and give its ID (`ET-XXXX-XXXX-XXXX`) to your friends; they **join** with it. At least one member must be online to join.
 - Shared players are watched for like your own: alerts, notes, flags. In the journal they are marked *from a group*, and **Add to my list** copies one into yours.
-- What is shared: name, faction, description, and what the player looks like (race, class, level) so everyone sees their portrait. Kills, "last seen" and guild stay yours.
+- What is shared: name, faction, description, and what the player looks like (race, class, level, guild) so everyone sees their portrait. Kills and "last seen" stay yours.
 - Only the member who added a player can remove them from the group.
 - Anyone with the ID can read and edit the group, so share it only with people you trust. Descriptions reach the whole group: keep them about play, with no insults or personal details (swear words are masked).
 
