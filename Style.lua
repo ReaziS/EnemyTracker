@@ -23,7 +23,8 @@ local MEDIA = "Interface\\AddOns\\EnemyTracker\\Media\\"
 UI.TEX = {}
 for _, n in ipairs({ "Frame", "ListPanel", "Page", "Card", "RowSelected", "Search", "Input", "Dropdown",
     "ButtonRed", "ButtonDark", "SealDivider", "Seal", "Horde", "Alliance", "WarnActive", "Warn",
-    "IconKills", "IconDeaths", "IconSeen", "IconNotes", "IconPlus", "IconGear", "Portraits", "Flag", "Icon" }) do
+    "IconKills", "IconDeaths", "IconSeen", "IconNotes", "IconPlus", "IconGear", "Portraits", "Flag", "Icon",
+    "ClassHunter", "ClassShaman", "ClassDruid", "ClassPaladin", "ClassRogue" }) do
     UI.TEX[n] = MEDIA .. n
 end
 
@@ -332,7 +333,17 @@ end
 
 -- Sets `tex` to the class's round icon from the game's own set (every class,
 -- one painted style); returns false (and hides nothing) for an unknown class.
+-- Classes with our own round medallion (Media/Class<Name>.tga); the others
+-- use the game's class circles.
+local CLASS_MEDALLION = { HUNTER = "Hunter", SHAMAN = "Shaman", DRUID = "Druid", PALADIN = "Paladin", ROGUE = "Rogue" }
+
 function UI.SetClassIcon(tex, class)
+    local own = class and CLASS_MEDALLION[class]
+    if own then
+        tex:SetTexture(UI.TEX["Class" .. own])
+        tex:SetTexCoord(0, 1, 0, 1)
+        return true
+    end
     local coords = class and CLASS_ICON_TCOORDS and CLASS_ICON_TCOORDS[class]
     if not coords then return false end
     tex:SetTexture("Interface\\TargetingFrame\\UI-Classes-Circles")

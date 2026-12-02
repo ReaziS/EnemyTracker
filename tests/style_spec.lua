@@ -43,4 +43,25 @@ return {
         mock.click(d.close)
         no(d:IsShown())
     end },
+
+    { "class icons: our medallion where we have one, else the game's class circles", function()
+        local ET, env = H.boot()
+        env.CLASS_ICON_TCOORDS = { WARRIOR = { 0, 0.25, 0, 0.25 }, HUNTER = { 0, 0.25, 0.25, 0.5 } }
+        local function tex()
+            local t = {}
+            function t:SetTexture(p) self.path = p end
+            function t:SetTexCoord(...) self.tc = { ... } end
+            return t
+        end
+        local t = tex()
+        ok(ET.UI.SetClassIcon(t, "HUNTER"))
+        ok(t.path:find("Media.ClassHunter$"), "own medallion")
+        eq(t.tc[2], 1, "the whole texture")
+        t = tex()
+        ok(ET.UI.SetClassIcon(t, "WARRIOR"))
+        ok(t.path:find("UI%-Classes%-Circles$"), "game circles")
+        eq(t.tc[2], 0.25)
+        no(ET.UI.SetClassIcon(tex(), nil))
+        no(ET.UI.SetClassIcon(tex(), "NOSUCHCLASS"))
+    end },
 }

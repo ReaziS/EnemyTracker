@@ -412,3 +412,32 @@ end
 emblem(128):saveTGA(out .. "/Icon.tga")
 emblem(400):saveRaw(kit .. "/avatar.raw")
 print("Icon")
+
+-------------------------------------------------------------------------------
+-- Class icons (art/classes.png): round medallions on a white sheet, cut to a
+-- clean circle with transparent corners, 64 x 64. Only the classes whose
+-- medallion is whole on the sheet; the rest keep the game's class circles.
+-- Centre x, y and diameter of each medallion, measured on the sheet.
+-------------------------------------------------------------------------------
+local CLASSES = {
+    HUNTER  = { 299.5, 91.5, 76 },
+    SHAMAN  = { 122.0, 91.5, 72 },
+    DRUID   = { 38.0, 182.0, 75 },
+    PALADIN = { 122.5, 182.0, 77 },
+    ROGUE   = { 296.0, 181.0, 77 },
+}
+local sheet = I.load(kit .. "/classes.raw")
+for class, c in pairs(CLASSES) do
+    local size = 64
+    -- Trim 1.5 px of the sheet's own anti-aliased edge (it blends to white).
+    local d = c[3] - 3
+    local o = sheet:resize(size, size, c[1] - d / 2, c[2] - d / 2, d, d)
+    local R = size / 2 - 0.5
+    o:map(function(i, j, r, g, b, a)
+        local dist = math.sqrt((i + 0.5 - size / 2) ^ 2 + (j + 0.5 - size / 2) ^ 2)
+        return r, g, b, a * clamp(R - dist + 0.5)
+    end)
+    local name = class:sub(1, 1) .. class:sub(2):lower()
+    o:saveTGA(out .. "/Class" .. name .. ".tga")
+    print("Class" .. name)
+end
