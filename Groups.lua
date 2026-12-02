@@ -1,4 +1,4 @@
--- Know Your Enemy: shared groups.
+-- Foe Ledger: shared groups.
 --
 -- A group is identified by a random ID such as "ET-7KQM-X2PV-9HRT" and lives
 -- on a hidden in-game chat channel named after it ("ET7KQMX2PV9HRT"). There is

@@ -64,7 +64,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" "dist/EnemyTracker-$VERSION.zip" \
-            --title "Know Your Enemy $VERSION" --notes-file "dist/CHANGELOG-$VERSION.md"
+            --title "Foe Ledger $VERSION" --notes-file "dist/CHANGELOG-$VERSION.md"
 
       - name: Upload to CurseForge
         env:
@@ -81,7 +81,7 @@ jobs:
             *beta*) type=beta ;;
             *) type=release ;;
           esac
-          meta=$(jq -n --rawfile cl "dist/CHANGELOG-$VERSION.md" --arg dn "Know Your Enemy $VERSION" \
+          meta=$(jq -n --rawfile cl "dist/CHANGELOG-$VERSION.md" --arg dn "Foe Ledger $VERSION" \
             --argjson gv "$ids" --arg rt "$type" \
             '{changelog: $cl, changelogType: "markdown", displayName: $dn, gameVersions: $gv, releaseType: $rt}')
           curl -sSf -H "X-Api-Token: $CF_API_KEY" \

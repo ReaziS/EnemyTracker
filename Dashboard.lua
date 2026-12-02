@@ -1,4 +1,4 @@
--- Know Your Enemy: the dashboard, as a bounty hunter's journal.
+-- Foe Ledger: the dashboard, as a bounty hunter's journal.
 --
 -- Left: the list on parchment (race portrait with the faction emblem and the
 -- class icon on its corners, name, when last seen and kills, a warning sign
@@ -551,7 +551,7 @@ local function createFooter()
 end
 
 local function create()
-    frame = UI.Window("EnemyTrackerDashboard", W, H, "Know Your Enemy")
+    frame = UI.Window("EnemyTrackerDashboard", W, H, "Foe Ledger")
     frame:SetScript("OnDragStop", function(self)
         self:StopMovingOrSizing()
         ET.SavePosition(self, ET.db.positions.dashboard)

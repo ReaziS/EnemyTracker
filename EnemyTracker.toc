@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Know Your Enemy
+## Title: Foe Ledger
 ## Notes: Personal blacklist of players: warns when they are nearby, keeps notes on them, shares lists with friends.
 ## Notes-ruRU: Личный чёрный список игроков: предупреждает, когда они рядом, хранит заметки о них, делится списками с друзьями.
 ## Version: 0.6.0

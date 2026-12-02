@@ -1,4 +1,4 @@
--- Know Your Enemy: the old interface's dashboard (blacklist, statistics,
+-- Foe Ledger: the old interface's dashboard (blacklist, statistics,
 -- search, management), used when "Old interface" is on. Dashboard.lua is the
 -- ledger one and hands over to this one. To be dropped with the option.
 -- Uses a virtual list (fixed set of row frames + scroll offset), so it stays
@@ -216,7 +216,7 @@ local function createRow(listFrame, i)
 end
 
 local function create()
-    frame = UI.Window("EnemyTrackerDashboard", W, H, "Know Your Enemy", L.DASH_TITLE)
+    frame = UI.Window("EnemyTrackerDashboard", W, H, "Foe Ledger", L.DASH_TITLE)
     frame:SetScript("OnDragStop", function(self)
         self:StopMovingOrSizing()
         ET.SavePosition(self, ET.db.positions.dashboard)

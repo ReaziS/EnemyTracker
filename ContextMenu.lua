@@ -1,4 +1,4 @@
--- Know Your Enemy: "Add to / Remove from Know Your Enemy" in player right-click menus.
+-- Foe Ledger: "Add to / Remove from Foe Ledger" in player right-click menus.
 -- Uses the modern Menu.ModifyMenu API (present in WoW Forever). If the client
 -- lacks it we do nothing: hooking the legacy UnitPopup menus taints secure
 -- menu entries, and "/et add" (target) remains the fallback.

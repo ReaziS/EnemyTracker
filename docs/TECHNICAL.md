@@ -1,4 +1,4 @@
-# Know Your Enemy: technical notes
+# Foe Ledger: technical notes
 
 How the addon works inside, what Forever allows, and how it is tested and released. For what the addon does and how to use it, see the [README](../README.md).
 

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/curseforge/avatar.png" width="128" alt="Know Your Enemy">
+  <img src="docs/curseforge/avatar.png" width="128" alt="Foe Ledger">
 </p>
 
-<h1 align="center">Know Your Enemy</h1>
+<h1 align="center">Foe Ledger</h1>
 
 <p align="center">
   <b>Remember every player who crossed you.</b><br>
@@ -17,7 +17,7 @@
   <a href="docs/TECHNICAL.md">Technical notes</a>
 </p>
 
-*Formerly Enemy Tracker. Your lists and settings carry over.*
+*Formerly Know Your Enemy and Enemy Tracker. Your lists and settings carry over.*
 
 ## What it does
 
@@ -39,7 +39,7 @@
 
 ## Install
 
-- **CurseForge app:** search for *Know Your Enemy* (WoW Forever).
+- **CurseForge app:** search for *Foe Ledger* (WoW Forever).
 - **By hand:** download the zip from [Releases](https://github.com/ReaziS/EnemyTracker/releases) and unpack the `EnemyTracker` folder into `World of Warcraft/_forever_/Interface/AddOns/`.
 
 Turn on **enemy nameplates** (`V`): they are how the addon sees players around you.
@@ -71,7 +71,7 @@ Turn on **enemy nameplates** (`V`): they are how the addon sees players around y
 
 ## Settings
 
-Esc > Options > AddOns > **Know Your Enemy** (or right-click the seal button). Everything applies at once:
+Esc > Options > AddOns > **Foe Ledger** (or right-click the seal button). Everything applies at once:
 
 - who raises alerts: enemies only (default), everyone, or nobody;
 - alert size, how long alerts stay, sound and sound channel;

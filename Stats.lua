@@ -1,4 +1,4 @@
--- Know Your Enemy: PvP kill statistics, without the combat log.
+-- Foe Ledger: PvP kill statistics, without the combat log.
 --
 -- Forever keeps the combat log from addons, so kills and deaths come from
 -- what the client still hands over:

@@ -1,4 +1,4 @@
--- Know Your Enemy: "Groups" window - create a group, join one by ID, leave,
+-- Foe Ledger: "Groups" window - create a group, join one by ID, leave,
 -- and copy a group's ID to give to others.
 local _, ET = ...
 local L = ET.L

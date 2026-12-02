@@ -1,4 +1,4 @@
--- Know Your Enemy: localisation. English is complete and the fallback; Russian
+-- Foe Ledger: localisation. English is complete and the fallback; Russian
 -- overrides it. The language follows the game client unless chosen in the
 -- options or with /et lang; ET.L is filled in place, so modules may keep a
 -- reference to it.
@@ -77,7 +77,7 @@ local EN = {
     GROUP_OWNER = "(created by you)",
     GROUP_ONLINE = "connected",
     GROUP_CONNECTING = "connecting...",
-    GROUPS_TITLE = "Know Your Enemy - Groups",
+    GROUPS_TITLE = "Foe Ledger - Groups",
     GROUPS_HINT = "Members share names, factions and descriptions. Click an ID and press Ctrl+C to copy it.",
     GROUP_SLOT_INFO = "%s • listed: %d • online: %d",
     GROUP_SLOT_EMPTY = "free slot",
@@ -104,7 +104,7 @@ local EN = {
     TOTAL_SHARED = "Mine: %d   From groups: %d   Shown: %d",
     DESC_SAVED = "Description for %s saved.",
     DESC_CLEARED = "Description for %s cleared.",
-    SURNAME_CONFIRM = "Know Your Enemy: your blacklist has \"%s\" without a surname (saved by an older version).\nIs this player %s?",
+    SURNAME_CONFIRM = "Foe Ledger: your blacklist has \"%s\" without a surname (saved by an older version).\nIs this player %s?",
     SURNAME_COMPLETED = "%s: surname added, statistics kept.",
     SURNAME_REJECTED = "%s will no longer be matched with \"%s\".",
     NO_SURNAME = "(no surname)",
@@ -154,8 +154,8 @@ local EN = {
     MINIMAP_TIP_DRAG = "Drag: move button",
 
     -- Context menu
-    MENU_ADD = "Add to Know Your Enemy",
-    MENU_REMOVE = "Remove from Know Your Enemy",
+    MENU_ADD = "Add to Foe Ledger",
+    MENU_REMOVE = "Remove from Foe Ledger",
 
     -- Options
     OPT_SCAN = "Enable scanning",
@@ -200,7 +200,7 @@ local EN = {
     ADD_TIP = "Adds the name typed beside the button, or your target when the field is empty.",
     ALERT_FACTION = "(%s)",
     STYLE_RELOAD = "Reload the interface to switch the windows' look?",
-    FLAG_TOOLTIP = "Know Your Enemy: in your blacklist",
+    FLAG_TOOLTIP = "Foe Ledger: in your blacklist",
     FLAG_NO_DESCRIPTION = "In your blacklist (no description).",
     OPT_MINIMAP = "Show minimap button",
     OPT_COMBATLOG = "Use combat log as a detection source",
@@ -237,7 +237,7 @@ local EN = {
     SOUND_IG_PLAYER_INVITE = "Invite",
     SOUND_TELL_MESSAGE = "Whisper",
 
-    MOVER_ALERTS = "Know Your Enemy alerts",
+    MOVER_ALERTS = "Foe Ledger alerts",
     MOVER_COUNTER = "Counter",
 }
 
@@ -314,7 +314,7 @@ local RU = {
     GROUP_OWNER = "(создана вами)",
     GROUP_ONLINE = "подключена",
     GROUP_CONNECTING = "подключение...",
-    GROUPS_TITLE = "Know Your Enemy - группы",
+    GROUPS_TITLE = "Foe Ledger - группы",
     GROUPS_HINT = "Участники делятся именами, фракциями и описаниями. Щёлкните по ID и нажмите Ctrl+C, чтобы скопировать.",
     GROUP_SLOT_INFO = "%s • в списке: %d • онлайн: %d",
     GROUP_SLOT_EMPTY = "свободный слот",
@@ -339,7 +339,7 @@ local RU = {
     TOTAL_SHARED = "Мои: %d   Из групп: %d   Показано: %d",
     DESC_SAVED = "Описание %s сохранено.",
     DESC_CLEARED = "Описание %s очищено.",
-    SURNAME_CONFIRM = "Know Your Enemy: в чёрном списке есть «%s» без фамилии (сохранено старой версией).\nЭто игрок %s?",
+    SURNAME_CONFIRM = "Foe Ledger: в чёрном списке есть «%s» без фамилии (сохранено старой версией).\nЭто игрок %s?",
     SURNAME_COMPLETED = "%s: фамилия добавлена, статистика сохранена.",
     SURNAME_REJECTED = "%s больше не будет сопоставляться с «%s».",
     NO_SURNAME = "(без фамилии)",
@@ -386,8 +386,8 @@ local RU = {
     MINIMAP_TIP_RIGHT = "ПКМ: настройки",
     MINIMAP_TIP_DRAG = "Перетаскивание: переместить кнопку",
 
-    MENU_ADD = "Добавить в Know Your Enemy",
-    MENU_REMOVE = "Удалить из Know Your Enemy",
+    MENU_ADD = "Добавить в Foe Ledger",
+    MENU_REMOVE = "Удалить из Foe Ledger",
 
     OPT_SCAN = "Включить сканирование",
     OPT_VISUAL = "Визуальные уведомления",
@@ -431,7 +431,7 @@ local RU = {
     ADD_TIP = "Добавляет имя из поля рядом с кнопкой, а если поле пустое — вашу цель.",
     ALERT_FACTION = "(%s)",
     STYLE_RELOAD = "Перезагрузить интерфейс, чтобы сменить оформление окон?",
-    FLAG_TOOLTIP = "Know Your Enemy: в вашем чёрном списке",
+    FLAG_TOOLTIP = "Foe Ledger: в вашем чёрном списке",
     FLAG_NO_DESCRIPTION = "В вашем чёрном списке (без описания).",
     OPT_MINIMAP = "Показывать кнопку у мини-карты",
     OPT_COMBATLOG = "Использовать журнал боя как источник обнаружения",
@@ -467,7 +467,7 @@ local RU = {
     SOUND_IG_PLAYER_INVITE = "Приглашение",
     SOUND_TELL_MESSAGE = "Шёпот",
 
-    MOVER_ALERTS = "Уведомления Know Your Enemy",
+    MOVER_ALERTS = "Уведомления Foe Ledger",
     MOVER_COUNTER = "Счётчик",
 }
 

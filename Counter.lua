@@ -1,4 +1,4 @@
--- Know Your Enemy: "nemeses nearby" counter and the list of players detected now.
+-- Foe Ledger: "nemeses nearby" counter and the list of players detected now.
 -- Counts unique blacklisted players currently reported by any detection
 -- source. It is NOT a count of all enemy players in the zone.
 --

@@ -1,4 +1,4 @@
--- Know Your Enemy: players shared by your groups, merged with your own list.
+-- Foe Ledger: players shared by your groups, merged with your own list.
 --
 -- ET.sharedView[key] holds every live group record whose player is not in
 -- your own blacklist: one entry per player across all groups, the most

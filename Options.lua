@@ -1,4 +1,4 @@
--- Know Your Enemy: settings panel in the standard Interface > AddOns options.
+-- Foe Ledger: settings panel in the standard Interface > AddOns options.
 -- Every control applies immediately (no /reload) and is saved in SavedVariables.
 local _, ET = ...
 local L = ET.L
@@ -112,7 +112,7 @@ end
 
 local function build()
     panel = CreateFrame("Frame", "EnemyTrackerOptionsPanel")
-    panel.name = "Know Your Enemy"
+    panel.name = "Foe Ledger"
 
     -- The settings are taller than the window: they sit on a page that
     -- scrolls (mouse wheel or the bar on the right).
@@ -134,7 +134,7 @@ local function build()
 
     local title = page:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("TOPLEFT", 16, -16)
-    title:SetText("Know Your Enemy " .. ET.version)
+    title:SetText("Foe Ledger " .. ET.version)
 
     local y = -48
     checkbox(page, 16, y, L.OPT_SCAN, "scanEnabled", function(v) ET:SetScanning(v) end); y = y - 28

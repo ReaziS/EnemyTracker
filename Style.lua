@@ -1,4 +1,4 @@
--- Know Your Enemy: visual style shared by every window.
+-- Foe Ledger: visual style shared by every window.
 --
 -- Two themes, picked once per session from the "old interface" option (a
 -- switch costs a reload, as windows are built once):

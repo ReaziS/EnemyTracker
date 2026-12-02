@@ -1,4 +1,4 @@
--- Know Your Enemy: slash commands (/et, /enemytracker).
+-- Foe Ledger: slash commands (/et, /enemytracker).
 local _, ET = ...
 local L = ET.L
 
