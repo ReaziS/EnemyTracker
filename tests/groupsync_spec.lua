@@ -502,7 +502,7 @@ return {
         end
         count(a.env) count(b.env)
         mock.mesh(envs(a, b), 600)
-        ok(sent <= 4, "only the periodic checks, got " .. sent)
+        ok(sent <= 8, "only the periodic checks (list and looks digests), got " .. sent)
     end },
 
     { "only the member who added a player removes them from the group, even if another added them too", function()
@@ -640,7 +640,7 @@ return {
         eq(l.race, "Orc")
         eq(l.class, "WARRIOR")
         eq(l.level, 58)
-        no(l.guild, "the guild is not shared")
+        eq(l.guild, "Iron Horde")
         H.noErrors(a.env) H.noErrors(b.env)
     end },
 
@@ -666,16 +666,35 @@ return {
         local a = client("Anna", "Kova")
         found(a)
         mock.mesh(envs(a), 2)
-        inject(a, "Bad-Guy", "1L" .. os.time() .. "^Orc^WARRIOR^60^Olga Smirnova")
+        inject(a, "Bad-Guy", "1L" .. os.time() .. "^Orc^WARRIOR^60^^Olga Smirnova")
         no(a.ET:LooksOf("olga smirnova"), "not in the group")
         inject(a, "Bad-Guy", record(os.time(), "Olga Smirnova"))
-        inject(a, "Bad-Guy", "1L" .. os.time() .. "^orc|cff^war rior^60^Olga Smirnova")
+        inject(a, "Bad-Guy", "1L" .. os.time() .. "^orc|cff^war rior^60^^Olga Smirnova")
         no(a.ET:LooksOf("olga smirnova"), "bad tokens")
-        inject(a, "Bad-Guy", "1L" .. os.time() .. "^Orc^WARRIOR^60^Olga Smirnova")
+        inject(a, "Bad-Guy", "1L" .. os.time() .. "^Orc^WARRIOR^60^^Olga Smirnova")
         eq(a.ET:LooksOf("olga smirnova").race, "Orc")
-        inject(a, "Bad-Guy", "1L" .. (os.time() - 100) .. "^Tauren^WARRIOR^20^Olga Smirnova")
+        inject(a, "Bad-Guy", "1L" .. (os.time() - 100) .. "^Tauren^WARRIOR^20^^Olga Smirnova")
         eq(a.ET:LooksOf("olga smirnova").race, "Orc", "an older sighting does not replace a newer one")
         eq(a.ET:LooksOf("olga smirnova").level, 60)
         H.noErrors(a.env)
+    end },
+
+    { "looks reach members whose lists already agree (synced before looks were shared)", function()
+        math.randomseed(19)
+        local a, b = client("Anna", "Kova"), client("Boris", "Lebed")
+        a.ET:AddEnemy("Ivan Petrov")
+        found(a)
+        mock.mesh(envs(a, b), 2)
+        b.ET:JoinGroup(GID)
+        mock.mesh(envs(a, b), 30)
+        eq(a.ET:GroupDigest(GID), b.ET:GroupDigest(GID), "lists agree")
+        -- Known on A's side, as an older version would have stored it, without telling anyone.
+        a.ET.db.looks["ivan petrov"] = { race = "Tauren", class = "DRUID", level = 44, at = os.time() }
+        no(b.ET:LooksOf("ivan petrov"))
+        mock.mesh(envs(a, b), 330) -- the periodic check
+        eq(b.ET:LooksOf("ivan petrov").race, "Tauren")
+        eq(b.ET:LooksOf("ivan petrov").class, "DRUID")
+        eq(a.ET:GroupLooksDigest(GID), b.ET:GroupLooksDigest(GID))
+        H.noErrors(a.env) H.noErrors(b.env)
     end },
 }
